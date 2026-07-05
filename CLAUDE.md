@@ -127,6 +127,28 @@ Só mova para `_shared/` quando **duas páginas diferentes importarem o mesmo ar
 
 ---
 
+## Configuração do Git por projeto (múltiplas contas GitHub)
+
+Cada projeto pode estar vinculado a uma conta GitHub diferente no mesmo computador. Para evitar conflitos de autenticação, rode estes comandos **dentro da pasta do projeto** logo após clonar ou iniciar o repositório:
+
+```bash
+# Identidade do commit (aparece no histórico do GitHub)
+git config --local user.name "Seu Nome"
+git config --local user.email "email@dacliente.com"
+
+# Faz o Windows armazenar credencial separada por conta GitHub
+git config --local credential.useHttpPath true
+
+# Adicione o remote apontando para a conta correta
+git remote add origin https://github.com/conta-da-clinica/nome-do-repo.git
+```
+
+Na primeira vez que der `git push`, o Windows vai pedir login — informe o usuário e o **Personal Access Token (PAT)** da conta correta. A credencial fica salva por repositório sem afetar os outros projetos.
+
+> **Por que `credential.useHttpPath true`?** Por padrão o Windows armazena uma única credencial por host (`github.com`). Com essa flag ele armazena por URL completa, permitindo contas diferentes em projetos diferentes no mesmo computador.
+
+---
+
 ## Checklist antes de considerar uma página pronta
 
 - [ ] `pages/` tem no máximo 5 linhas
