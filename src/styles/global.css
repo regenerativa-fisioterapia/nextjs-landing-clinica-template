@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Botão CTA padrão ───────────────────────────────────────────── */
+/* TODO: ajuste as cores para a paleta do projeto */
+@layer components {
+  .btn-cta {
+    @apply inline-block cursor-pointer text-center font-bold uppercase tracking-wide transition-opacity hover:opacity-90;
+    /* Cores e tamanho definidos inline na seção para máxima flexibilidade */
+  }
+}
+
+/* ─── Ticker de faixa animada ────────────────────────────────────── */
+.ticker-wrap {
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.ticker-inner {
+  display: inline-flex;
+  /* TODO: ajuste a velocidade conforme necessário */
+  animation: ticker 28s linear infinite;
+}
+
+@keyframes ticker {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
